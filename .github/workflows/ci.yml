@@ -1,0 +1,41 @@
+name: Protocol checks
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - run: npm run example:protocol
+      - run: npm run example:interop
+      - name: Check snapshot and package
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { execFileSync } = require('node:child_process');
+          const pkg = require('./package.json');
+          assert.equal(pkg.private, true);
+          assert(!pkg.main && !pkg.exports && !pkg.bin);
+          const expected = ['package.json', ...pkg.files].sort();
+          const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          assert.deepEqual(tracked.sort(), [...expected, 'package-lock.json', '.github/workflows/ci.yml'].sort());
+          assert(!tracked.some(path => /(^|\/)(src|dev|kit|node_modules|\.env[^/]*)(\/|$)/i.test(path)));
+          const [pack] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { encoding: 'utf8' }));
+          assert.deepEqual(pack.files.map(file => file.path).sort(), expected);
+          NODE

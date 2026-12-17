@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "过程交换包 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "bundleId",
+    "createdAt",
+    "records",
+    "tombstones"
+  ],
+  "properties": {
+    "format": {
+      "const": "yuy-process-bundle"
+    },
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "bundleId": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "process-record.schema.json"
+      }
+    },
+    "tombstones": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recordId",
+          "source",
+          "revokedAt",
+          "reason"
+        ],
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "revokedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}

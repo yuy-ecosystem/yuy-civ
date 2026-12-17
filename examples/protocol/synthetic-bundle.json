@@ -1,0 +1,154 @@
+{
+  "format": "yuy-process-bundle",
+  "schemaVersion": "0.1.0",
+  "bundleId": "demo:batch",
+  "createdAt": "2026-12-17T09:00:00Z",
+  "records": [
+    {
+      "format": "yuy-process",
+      "schemaVersion": "0.1.0",
+      "record": {
+        "id": "demo:sort",
+        "version": 1,
+        "parent": null,
+        "compatibleWith": [],
+        "change": "初始合成记录",
+        "createdAt": "2026-12-17T09:00:00Z",
+        "source": "demo",
+        "author": "fixture",
+        "license": "CC0-1.0",
+        "scope": "public",
+        "domain": "排序",
+        "tags": [
+          "数字",
+          "升序"
+        ],
+        "goal": "按数值升序排列整数",
+        "constraints": [
+          "保留全部元素"
+        ],
+        "before": "[10,2]",
+        "routes": [
+          {
+            "id": "r0",
+            "applicability": "等宽非负整数字符串",
+            "actions": [
+              {
+                "tool": "fixture-sort",
+                "input": "文本",
+                "rationale": "对照字典序的局限"
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "applicability": "整数",
+            "actions": [
+              {
+                "tool": "fixture-sort",
+                "input": "数值",
+                "rationale": "按大小比较"
+              }
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "id": "c",
+            "source": "fixture-spec",
+            "description": "输出须为 [2,10]"
+          }
+        ],
+        "predictions": [
+          {
+            "kind": "prediction",
+            "routeId": "r0",
+            "predictor": "fixture",
+            "state": "[2,10]",
+            "at": "2026-12-17T09:00:00Z"
+          }
+        ],
+        "observations": [
+          {
+            "kind": "synthetic",
+            "routeId": "r0",
+            "criterionId": "c",
+            "after": "[10,2]",
+            "outcome": "fail",
+            "receipt": {
+              "executor": "fixture",
+              "evidenceRef": "fixture-0",
+              "at": "2026-12-17T09:00:00Z"
+            }
+          },
+          {
+            "kind": "synthetic",
+            "routeId": "r1",
+            "criterionId": "c",
+            "after": "[2,10]",
+            "outcome": "pass",
+            "receipt": {
+              "executor": "fixture",
+              "evidenceRef": "fixture-1",
+              "at": "2026-12-17T09:00:00Z"
+            }
+          }
+        ],
+        "feedback": [
+          {
+            "kind": "failure",
+            "routeId": "r0",
+            "scope": "整数",
+            "note": "字典序未通过",
+            "at": "2026-12-17T09:00:00Z",
+            "source": "demo"
+          },
+          {
+            "kind": "correct",
+            "routeId": "r0",
+            "scope": "整数",
+            "note": "改用数值比较",
+            "at": "2026-12-17T09:00:00Z",
+            "source": "demo"
+          },
+          {
+            "kind": "accept",
+            "routeId": "r1",
+            "scope": "整数",
+            "note": "合成判据满足",
+            "at": "2026-12-17T09:00:00Z",
+            "source": "demo"
+          }
+        ],
+        "dimensions": {
+          "reliability": {
+            "value": 0.5,
+            "source": "fixture"
+          },
+          "novelty": {
+            "value": 0.1,
+            "source": "fixture"
+          },
+          "userAcceptance": {
+            "value": 0.6,
+            "source": "fixture"
+          },
+          "freshness": {
+            "value": 0.9,
+            "source": "fixture"
+          },
+          "risk": {
+            "value": 0.4,
+            "source": "fixture"
+          },
+          "avoidance": {
+            "value": 0.8,
+            "source": "fixture"
+          }
+        },
+        "dependencies": []
+      }
+    }
+  ],
+  "tombstones": []
+}

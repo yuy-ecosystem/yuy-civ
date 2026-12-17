@@ -1,0 +1,39 @@
+{
+  "name": "yuy-civ-public-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Candidate process exchange protocol, schemas, and synthetic interoperability examples",
+  "scripts": {
+    "test": "node --test test/process-protocol.test.js test/interop.test.js",
+    "example:protocol": "node examples/protocol/reference-client.js",
+    "example:interop": "node examples/interop/run.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARK.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "docs/process-protocol.en.md",
+    "docs/process-protocol.zh-CN.md",
+    "docs/interop.md",
+    "docs/case-study.md",
+    "docs/whitepaper.md",
+    "docs/whitepaper.zh-CN.md",
+    "schemas/process-record.schema.json",
+    "schemas/process-bundle.schema.json",
+    "examples/protocol/reference-client.js",
+    "examples/protocol/synthetic-bundle.json",
+    "examples/interop/producer.js",
+    "examples/interop/consumer.js",
+    "examples/interop/run.js",
+    "test/process-protocol.test.js",
+    "test/interop.test.js"
+  ]
+}
