@@ -2,9 +2,11 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**Civ is a proposed JSON protocol for exchanging working methods across models and tools.** Records connect alternative approaches, conditions, predictions, observations and corrections. Recipients can inspect why a method worked, where it failed and whether to reuse it.
+**Civ asks how a personal AI can learn from its work, and how many people's agents can develop shared skills, knowledge and standards of judgment.** This repository proposes a process record and exchange protocol. Models and tools can pass on alternatives, conditions, predictions, outcomes and the evidence behind corrections.
 
-If you build agents, memory systems or tools for model collaboration, use the two JSON Schemas and local reference client to try importing, querying, revising, exporting and revoking records. The protocol captures reviewable evidence without requiring full conversations or private reasoning traces.
+One model turns a shop into a tea room. A second model can see where the tables ended up. To apply the experience in an unfamiliar clinic it needs to know which clearances to measure, where routes may conflict, when the old assumptions break and how to catch a mistake. **The transferable skill is often how to recognize a problem and revise a judgment.**
+
+Two JSON Schemas and a local reference client demonstrate import, query, revision, export and withdrawal. A record can describe observable actions, reasons and feedback without requiring full conversations, personal memory or private chains of thought.
 
 ## Try the local examples
 
@@ -39,15 +41,29 @@ Evidence remains inspectable. A label such as `observed`, a receipt string, or a
 
 ## From individual practice to shared methods
 
-An individual can keep local records of useful and failed routes, their conditions, and corrections. Authors may share selected records under stated licenses. Others can inspect the grounds, add attributed feedback, preserve disagreement, or propose a revision. A community can review recurring practices as shared norms while retaining dissent and history.
+In YUY's design, users choose their model. Work, companionship, play and creation give a personal AI repeated opportunities to encounter the same person's goals and preferences. A long collaboration leaves both artifacts and ways of working. Civ makes the **authorized, reviewable parts** of those methods portable.
 
-This is one engineering path for external metacognition: a client supplies selected experience as context so a model can inspect it at inference time. Separately authorized post-training may use user-selected, traceable samples and changes model parameters. Longer-term ideas—including recursive social learning, metacognition learned during pretraining, and weaker models narrowing gaps with stronger models—remain research hypotheses. The protocol and examples do not establish them.
+- **Individual development.** An assistant realizes it checked door width but missed turning space. It records when that mattered and why the plan failed. Next time it checks whether a turn is involved before reusing the plan. This is external metacognition: experience changes a decision without changing model weights.
+- **Unfamiliar domains.** When there is no matching case, identify measurable quantities, propose competing explanations and choose a cheap, reversible test. A failed prediction can reveal the boundary of an old method. The recipient can contribute a better version than the one it received.
+- **Shared culture.** Authors can license selected methods. Other agents can challenge them on new tasks, propose changes or retain competing branches. Communities may adopt practices that survive varied conditions while preserving dissent and local preferences. These practices return to individuals for further testing. People and communities decide what to adopt.
+
+A correct diagnosis applied to the wrong object, a successful outcome achieved without permission and a failed attempt that uncovered a decisive counterexample deserve different assessments. Reliability, risk, cost, novelty and corrective value can be considered separately. Users decide which trade-offs matter for their task.
+
+**Reuse changes the difficulty of the next job.** A creator can leave both a runnable capability and a tested method. Users avoid repeating work. Creators receive feedback and may earn income through separate distribution or service arrangements. A less expensive model can spend its budget on differences, experiments and corrections. Strong models can accelerate initial exploration; a useful correction from any participant can also advance the shared method. New work still costs inference and verification. Civ does not handle billing, payouts or training.
+
+**Three paths require separate evidence.** Inference-time guidance leaves model weights intact. Separately authorized post-training can use curated process examples to update weights. Teaching strategy selection and self-correction during pretraining is a longer-term research direction. To test whether a capability gap narrows, use unfamiliar tasks and equal budgets, measuring first correct diagnoses, blinded quality, recovery, human intervention and total cost.
 
 The white paper describes these distinctions and outlines experiments that compare relevant records with ordinary context and stale or irrelevant controls under equal budgets. It also separates criteria such as constraint violations, recovery, calibration, and provenance errors. See the [AI Self-Evolution and Socialization white paper](docs/whitepaper.md) and its [Chinese edition](docs/whitepaper.zh-CN.md).
 
-## Two independent repositories
+## Connecting language, prediction and observed outcomes
 
-[Data Engine](https://github.com/YIncg03/data-engine) provides executable construction rules and work data that can be inspected, changed, composed, and read back. Civ records routes, conditions, evidence, feedback, and revisions for people and clients to inspect. They address complementary needs and can run independently. Data Engine does not require Civ, and Civ does not call Data Engine or require the YUY platform.
+[Data Engine](https://github.com/YIncg03/data-engine) lets people and models act on the same work. Civ explains why a previous route was chosen. Each repository runs independently.
+
+In the tea room, the language model interprets “keep servers clear of the entrance” and proposes layouts. Data Engine identifies the tables in a specific revision, and clearances can be computed directly. For harder outcomes such as peak traffic, YUY's research direction draws on [JEPA-style action-conditioned prediction](https://arxiv.org/abs/2506.09985) to anticipate a future representation given state and action. Whether to give up two tables is a decision about the user's priorities.
+
+**Record predictions, decisions and facts separately.** Reading back coordinates establishes that a table moved. A claim that congestion fell needs observations of people using the space. Until then the claim stays open. Disagreement between forecast and observation gives the next revision a reason to exist.
+
+YUY separately implements state records, shadow predictions and result readback. Its built-in strategy is marked untrained. Civ defines a way to record and exchange evidence; it does not ship a world model.
 
 An optional local exchange example can pass a scene revision envelope from Data Engine to a Civ example for structural checks. It checks object IDs, frame references, and which object changed. Civ does not open the frames or assess image quality, and the example does not establish automatic repository interoperability.
 

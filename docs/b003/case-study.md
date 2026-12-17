@@ -10,25 +10,54 @@ B003 是 DeepSeek V4.1 Flash 在既有元悠数据引擎上完成的真实案例
 
 ## What the record shows / 记录展示的内容
 
-The experiment took feedback and review across eight rounds. Round eight captured a transferable diagnosis: the geometry builder had a default chamfer branch, while the parameter-default table supplied edge as sharp, preventing that branch from running. The recorded fix removed the equivalent default at the shared geometry layer. The source report says B003 triangle count changed from 221,404 to 455,804 and B001 measured 307,986 after the same change. Its reviewer did not independently verify the B002 figure of 479,470.
+The team reviewed eight rounds. In round seven DeepSeek traced a floor colour problem to the ageing target of a tung-oil finish and used a local override. In round eight it located a shared fault: a parameter table supplied `sharp` before the builder could use its default chamfer. The lesson is how to decide **where to intervene**: a local finish, a particular component, or a shared interpreter.
 
-实验经历八轮反馈与评审。第八轮沉淀了一项可迁移的诊断：几何建造器已有默认倒角分支，但参数缺省表填入 sharp，导致该分支无法执行。记录中的修复是在共享几何层移除这个等价缺省值。来源报告称 B003 三角数由 221,404 变为 455,804，同一改动后 B001 实测为 307,986。复核者没有独立核实报告中的 B002 数字 479,470。
+实验经历八轮反馈与修订。第七轮，DeepSeek 将楼板偏色追到桐油老化目标，在单栋材料包里覆盖。第八轮，多件木构缺少倒角，原因却是参数表预填了 `sharp`，阻止建造器走默认分支。可迁移的判断是**先确定该在哪一层改**：局部做法、具体构件，还是共享解释器。
 
-Tracing a value from registration through its consumer can reveal a shared root cause. It does not establish that every local defect belongs in the engine. The case also records five real reasons a parameter change may have no visible effect: no registered consumer, field not read by the evaluator, no geometry consumer, value too small, or validation silently falling back. Test the applicable cause in each new system.
+The original reviewer checked the B003 and B001 results but left B002 unverified. On 17 December 2026 we built each model twice in separate Node processes from the same laboratory working copy. The control removed only the line that strips `sharp`. All six geometry checks exited successfully.
 
-沿登记、求值到实际消费者追踪参数，有机会找到共用根因。这并不意味着所有局部问题都应改引擎。案例还归纳出五种本轮实际出现的“参数改了但效果未显现”原因：没有登记消费者、求值器未读取字段、构件没有几何消费者、数值过小、校验拦截后静默回退。迁移到新系统时仍要逐项验证。
+原复核确认了 B003 和 B001 的修复后读数，B002 当时未复核。2026 年 12 月 17 日，我们对三栋建筑分别用独立 Node 进程重建，对照组仅在内存中移除解释器处理 `sharp` 的一行。六次几何检查正常退出。
+
+| Building / 建筑 | Without that line / 去掉该行 | With that line / 保留该行 |
+|---|---:|---:|
+| B003 | 221,404 | 455,804 |
+| B001 | 159,090 | 307,986 |
+| B002 | 261,486 | 479,470 |
+
+These triangle counts show that **one change affected three buildings**. They do not measure visual quality or show that a new model learned the diagnosis. Test explicit sharp edges separately: the laboratory change stripped both explicit and defaulted `sharp` values.
+
+三角面计数说明**同一处改动在三栋建筑上生效**。它没有回答画质是否更好，也没有回答下一位模型能否学会这种诊断。实验室按值移除了 `sharp`，连显式尖角要求也可能被覆盖。下一任务应把“明确要求保持尖角”作为反例一起验证。
 
 ## Keep failures and review visible / 保留失败与复核
 
-- The shelf-thickness adjustment was recalculated as 35.0, 38.2, 41.4, 36.6, and 39.8 mm. The reported tenon projection was 8 mm, while source review recalculated 5 mm and noted that a close-up image was unavailable.
-- Review corrected the eaves attribution. Eaves tiles use TILE; darkMaterial applies to the roof bed.
-- The counter-top marks were not confirmed in the reviewed image. The lighting default's equivalence was not re-rendered and checked. The case reports no control group, so it cannot show speed or cost gains from reuse.
-- An image or triangle count does not establish photorealism, final human acceptance, or model-capability improvement. One building does not prove a general result or that a model caught up with a stronger model.
+The executor listed five reasons a parameter might appear ineffective: no consumer, an unread field, no geometry operation using the parameter, a change too small to see, or a silent fallback. The 17 December review added two tests: **did the change reach the intended surface, and do different inputs produce different outputs?**
 
-- 货架厚度复算为 35.0、38.2、41.4、36.6、39.8 毫米。交付报告称榫头外伸 8 毫米，来源复核复算为 5 毫米，并指出缺少近景图。
-- 评审纠正了檐口材质归因。檐口瓦使用 TILE，darkMaterial 用于屋面底板。
-- 评审图中未确认台面痕迹。光照默认路径的等价性没有通过重新渲染核验。案例没有对照组，无法说明复用带来速度或成本收益。
-- 单张图片或三角数不能证明照片级效果、最终人工验收或模型能力提升。单栋建筑不能证明一般性结论，也不能证明模型追平更强模型。
+执行者整理了五类原因：登记项没人用、求值器没读字段、构件参数没进几何运算、幅度太小、校验回退。12 月 17 日复核补了两个问题：**改动到达了指定表面吗？不同输入真的产生了不同输出吗？**
+
+| Evidence / 证据 | What to carry forward / 下一次怎么做 |
+|---|---|
+| Eaves tiles use `TILE`; `darkMaterial` affects the roof bed. / 瓦当和滴水用 `TILE`，原先怀疑的 `darkMaterial` 只管卧瓦底板。 | Trace the visible part back to its geometry and material. / 从可见部位追到几何和材质，再选择修正层。 |
+| Both counter bodies used `wood-counter` with `blob` and `ring`; both tops used `wood-dark` without them. / 两块柜身有斑块与环形分布，两块台面用另一种材质，没接这两项。 | Check the target face and an unchanged neighbour. / 对照目标面与邻面，别把登记成功当成台面已出现水渍。 |
+| All 20 half-boards were 35.0025 mm thick, contrary to the five paper estimates. Tenons projected 5 mm, not the reported 8 mm. / 两架五层共 20 块半板全是 35.0025 毫米，原来纸算的五种厚度未出现。榫头按配方外伸 5 毫米，交付文字写了 8 毫米。 | Ordinary division cancels the intended variation in `j*7-(j*7/5)*5`. Check actual values and a side view. / 普通除法抵消了预期变化，要对实例读数去重，外观还要用侧面近景判断。 |
+| The same arithmetic pattern left one float32 colour input across 37 floorboards. / 楼板也出现了相同的运算抵消，37 块板的逐板着色输入转为单精度后只有一种。 | Test overall tint and per-board variation separately. / 将整体变色和逐板差异分开验证。 |
+
+**Evidence quality.** The delivered floor setting was once disabled after a failed proof run, then restored. Recounting the archived images reproduced 143,077 / 270,000 samples (52.99%) above a summed absolute RGB difference of 6, with a mean sum of 13.42. Yet the images show 66 vs 46 items and 259,661 vs 241,948 triangles. Reusing an old baseline prevents attribution to one switch. Two identical 13:42 files likewise cannot establish unchanged default lighting.
+
+**对照是否有效。** 楼板验证曾因中断留下关闭态，后来恢复为开启。两幅存档图复算所得的 52.99% 可以重复：每隔两像素采样，RGB 绝对差之和超过 6 的点有 143,077 / 270,000，均值 13.42。两图却分别显示 66 件和 46 件、259,661 面和 241,948 面。旧基准图混入了别的变化，无法归因给这一个开关。两张 13:42 存档图相同，也不足以证明默认光照在改动前后相同。
+
+**Review the reviewer.** The reported stone readings belong to an automatically updated measurement field. For this entry, changing that field alone did not change the decision; changing the actual threshold did. These numbers alone do not establish that the executor lowered the acceptance threshold.
+
+**复核意见也要可验证。** 原记录把青石读数变化解读为降低验收线。出图工具会自动更新 `current.detail`；判据读取的下限是另一字段 `detail`。在内存中只改变最近读数，判定不变；改变正式下限，判定才改变。现有数字不足以认定执行者降低了验收线。应分开保存测量、标准与签收记录。
+
+## A migration trial for the next model / 给下一模型的迁移试验
+
+**Proposed, not run.** Use fresh sessions of the same model with equal tools, assets, feedback and budget. Give only one group the diagnostic notes, without solutions. Start with a new building, then try an unfamiliar domain. Record a predicted cause and a way to disprove it before editing. Compare blinded visual reviews, first correct diagnoses, regressions, human interventions, retries, time and cost separately.
+
+**建议试验，尚未执行。** 用同一模型的新会话，保持工具、资产、反馈次数和预算一致，只给一组额外的诊断经验，不给答案。先做陌生建筑，再换到结构相似的其他领域。改前写下可检验的预测和反例，改后分别记录首次正确定位、盲评观感、回归、人工介入、重试、时间和成本。
+
+For example, if a lamp shade stays dark, predict which mesh receives the emissive material. If it is already the shade, drop the wrong-binding hypothesis. B003 has no controlled model comparison or final human visual sign-off; it cannot quantify savings or establish that a weaker model caught up with a stronger one.
+
+例如灯罩不亮，先预测发光材质是否挂到了灯架。若实际绑定的就是灯罩，就放弃“挂错部位”假设，继续查其他层。B003 本身没有模型对照组，也没有最终人工视觉验收，无法量化节省或证明弱模型已追平强模型。
 
 ## Evidence and protocol boundary / 证据与协议边界
 
