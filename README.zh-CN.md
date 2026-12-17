@@ -6,6 +6,24 @@
 
 第一次解决难题，最贵的往往是排除看似可行的路线。把失败的条件、反例和纠正办法一起留下，下一位就能从上次验证到的地方继续，让多次复用分担一次探索的成本。Civ 是一项候选 JSON 协议，让不同模型的客户端能在本地交换和修订这些依据。
 
+## B003 · 江南沿河商铺
+
+**DeepSeek V4.1 Flash 用数据引擎搭建了这栋店铺。** 它沿用了 Claude 留下的建造经验和部分构件生成器，自己补了酱菜坛、杆秤等器物。DeepSeek 没有另行引入美术素材，也没有使用 Blender 等外部建模工具。
+
+![B003 沿河商铺的两次实验出图](docs/b003/shop.jpg)
+
+*左：2026 年 12 月 11 日正面。右：12 月 9 日较早版本的转角。*
+
+**一条能带到下一栋楼的经验。** 构件边缘总像刀切，逐件调参之前，先查一个更便宜的问题：没填的参数，送到几何生成器时还是空的吗？第八轮复查发现，参数表已经代填了 `sharp`，所以默认倒角从未生效。修订后，评审者在这栋商铺和另一栋建筑上都核对了几何读数。
+
+![第八轮原始渲染裁切拼版：檐口、柜台、楼梯与梁架](docs/b003/detail.jpg)
+
+另一次，模型把瓦当看不清归因于颜色，追到实际用料才发现它改的是瓦下的底板。纠正后，近景可以辨认独立的圆瓦当。柜台水渍的效果却仍无法从当时的图中确认。这两种结果都值得保留，让后来者知道哪些方法能直接试、哪些结论需要重验。
+
+[数据引擎](https://github.com/YIncg03/data-engine/tree/main/examples/b003)提供可运行的商铺与构件。[Civ 的案例复盘](docs/b003/case-study.md)记录排查依据、复核分歧和适用条件。[结构化记录](examples/b003/README.md)由实验后整理，不能据此断言不同模型的能力已经追平。
+
+原实验底座的青砖配置可读取随包的 Poly Haven 贴图。独立示例改用项目的 `brick.grey` 生成砖面，不依赖外部美术素材。
+
 ## 为什么把过程留在模型之外
 
 **过程对齐**要让人能检查模型如何落实用户的约束。只保存最后的答案，很难知道它为何成立、在哪些条件下成立、哪些路线失败过。Civ 用带版本的记录表达目标与约束、候选路线、可检查的动作和理由、判据、事前预测、事后观察、反馈、来源、许可与修订。各项内容可以分别检查和纠正。它保存可核验的工作依据，不要求交换私密思维链，也不会仅因记录写着 `observed` 或带有回执字符串就把声明当作证明。
@@ -57,13 +75,17 @@ node examples/interop/run.js
 node examples/scene/run.js
 ```
 
+### 本地示例与证据范围
+
+结构化复盘是在实验后整理的，不是经过认证的协议交换，也不是可直接导入的交换包。参考客户端导入还需要集成方明确配置来源授权、许可白名单和证据验证策略。案例保留了评审反馈、尚未确认的画面检查，以及未被独立复核的跨建筑读数。它不能证明模型的一般性提升或复用带来效率收益。
+
 排序示例保留了一个反例。对 `[2,10]` 按字典序排序得到 `[10,2]`，改用数值比较才符合升序判据。互操作示例用两个本地实现交换记录、追加反馈并检查撤回。
 
 **双窗演练**中，按类型选窗误改了邻窗。回到底稿，按 ID 只把主窗从两格改为四格。接收端调换对象顺序后复算，`replay.changed` 仅含 `window-main`。署名反馈生成第 2 版。撤回墓碑送达后，读回和重放旧包均返回 `revoked`。这些是合成演练的结果。
 
 ### 可选的本地文件交换
 
-1. 在数据引擎仓库根目录依次运行 `npm ci` 和 `npm run demo`。用支持 WebGL 的浏览器打开 `http://127.0.0.1:4173/`。
+1. 在数据引擎仓库根目录依次运行 `npm ci` 和 `npm run demo`。用支持 WebGL 的浏览器打开 `http://127.0.0.1:4173/examples/browser-demo/`。根路径目前对应 B003。
 2. 改动主窗宽度，点击“采用预览”，展开“构件与脚本”，点击“导出修改示例”。两次取图成功后可下载 `scene-revision-example.json`。
 3. 回到 Civ 仓库根目录，将下方路径换成下载文件的实际路径。
 
@@ -80,5 +102,5 @@ node examples/scene/run.js path/to/scene-revision-example.json --export-civ
 
 - [贡献指南](CONTRIBUTING.md) · [合成交换包](examples/protocol/synthetic-bundle.json) · [英文白皮书](docs/whitepaper.md)
 - 原创内容采用 [Apache-2.0](LICENSE)。第三方材料遵循[各自许可](NOTICE)。许可不授予[名称与商标](TRADEMARK.md)权利。
-- 文档：[过程协议（中文）](docs/process-protocol.zh-CN.md) · [过程协议（英文）](docs/process-protocol.en.md) · [白皮书](docs/whitepaper.zh-CN.md) · [独立互操作演练](docs/interop.md) · [合成排序案例](docs/case-study.md)
+- 文档：[过程协议（中文）](docs/process-protocol.zh-CN.md) · [过程协议（英文）](docs/process-protocol.en.md) · [白皮书](docs/whitepaper.zh-CN.md) · [独立互操作演练](docs/interop.md) · [合成排序案例](docs/case-study.md) · [B003 沿河商铺案例](docs/b003/case-study.md)
 - 格式：[记录 Schema](schemas/process-record.schema.json) · [交换包 Schema](schemas/process-bundle.schema.json)

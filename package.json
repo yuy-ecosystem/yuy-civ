@@ -4,7 +4,7 @@
   "private": true,
   "description": "Candidate process exchange protocol, schemas, and synthetic interoperability examples",
   "scripts": {
-    "test": "node --test test/process-protocol.test.js test/interop.test.js test/scene.test.js",
+    "test": "node --test test/process-protocol.test.js test/interop.test.js test/scene.test.js test/b003.test.js",
     "example:protocol": "node examples/protocol/reference-client.js",
     "example:interop": "node examples/interop/run.js",
     "example:scene": "node examples/scene/run.js"
@@ -26,6 +26,11 @@
     "docs/interop.md",
     "docs/scene-example.md",
     "docs/case-study.md",
+    "docs/b003/case-study.md",
+    "docs/b003/shop.jpg",
+    "docs/b003/detail.jpg",
+    "examples/b003/README.md",
+    "examples/b003/record.json",
     "docs/whitepaper.md",
     "docs/whitepaper.zh-CN.md",
     "schemas/process-record.schema.json",
@@ -41,6 +46,7 @@
     "examples/scene/run.js",
     "test/process-protocol.test.js",
     "test/interop.test.js",
-    "test/scene.test.js"
+    "test/scene.test.js",
+    "test/b003.test.js"
   ]
 }

@@ -6,6 +6,24 @@
 
 The costly part of solving a problem for the first time is often ruling out plausible approaches. Keep the conditions, counterexamples, and corrections, and the next person can start from the last verified step. Each reuse spreads the cost of that first search. Civ is a candidate JSON protocol for exchanging and revising that evidence locally across model clients.
 
+## B003 · A shop in a Jiangnan canal town
+
+**DeepSeek V4.1 Flash built this shop in Data Engine.** It reused construction techniques and some component generators developed by Claude, adding objects such as pickle jars and a steelyard scale. DeepSeek brought in no additional art assets and used no external modeling tools such as Blender.
+
+![Two renders from the B003 experiment](docs/b003/shop.jpg)
+
+*Left: front elevation on December 11, 2026. Right: an earlier corner view from December 9.*
+
+**A lesson for the next building.** When every timber edge looked razor sharp, there was a cheaper question to ask before adjusting each piece: did an omitted parameter still arrive at the geometry builder unset? In round eight, the team traced the cause to a parameter table that supplied `sharp` before the default bevel could run. A reviewer checked geometry counts for this shop and a second building after the change.
+
+![Crops from round eight: eaves, counter, stairs and joists](docs/b003/detail.jpg)
+
+Another diagnosis blamed the color of the tile ends. Following the material reference showed it controlled the bed under the tiles. After a geometry revision, individual round ends were visible in a close-up. The reviewer still could not confirm water marks on the counter. Keeping both outcomes helps the next model distinguish a promising method from a claim that needs another check.
+
+[Data Engine](https://github.com/YIncg03/data-engine/tree/main/examples/b003) provides the runnable shop and its components. [Civ’s case study](docs/b003/case-study.md) preserves the checks, disagreements and conditions for reuse. The [structured retrospective](examples/b003/README.md) was prepared after the experiment. This case does not establish parity between models.
+
+The lab’s brick configuration could use bundled Poly Haven textures. The standalone port generates the surface with `brick.grey` and needs no external art assets.
+
 ## Why preserve process outside the model?
 
 **Process alignment** lets people check how a model applied their constraints. A final answer rarely shows why it worked, when it applies, or which routes failed. Civ represents goals and constraints, candidate routes, checkable actions and rationale, criteria, prior predictions, later observations, feedback, provenance, licenses, and revisions in versioned records. Contributions can be inspected and corrected separately. The format preserves verifiable grounds for work. It does not require exchanging private chains of thought, and a field marked `observed` or a receipt string is still a claim to check, not proof.
@@ -57,13 +75,17 @@ node examples/interop/run.js
 node examples/scene/run.js
 ```
 
+### Local examples and evidence limits
+
+The retrospective was structured after the experiment. It is not an authenticated protocol exchange or a ready-to-import bundle. The reference client will reject it without an integrator's explicit authorization, license allowlist, and evidence-verification policy. The case keeps reviewer feedback, unresolved image checks, and a cross-building result not independently verified visible. It cannot establish general model improvement or speed gains.
+
 The sorting example preserves a counterexample. Lexicographic sorting turns `[2,10]` into `[10,2]`. Numeric comparison meets the ascending-order criterion. The interoperability exercise exchanges records between two local implementations, adds feedback, and tests revocation.
 
 In the **two-window exercise**, selecting by type changes the neighboring window too. Starting over and selecting by ID changes only the main window from two panes to four. The receiver reruns the edit with objects in a different order. Only `window-main` appears in `replay.changed`. Attributed feedback creates version 2. Once the revocation tombstone arrives, both reading and replaying the old bundle return `revoked`. These results come from synthetic exercises.
 
 ### Optional local file exchange
 
-1. In the data engine repository root, run `npm ci` followed by `npm run demo`. Open `http://127.0.0.1:4173/` in a WebGL browser.
+1. In the data engine repository root, run `npm ci` followed by `npm run demo`. Open `http://127.0.0.1:4173/examples/browser-demo/` in a WebGL browser. The root path now serves B003.
 2. Change the main window width and click “采用预览” (accept preview). Expand “构件与脚本” (components and scripts) and click “导出修改示例” (export revision example). Both captures must succeed to download `scene-revision-example.json`.
 3. From the Civ repository root, substitute the downloaded file’s path below.
 
@@ -80,5 +102,5 @@ The repository provides candidate protocol version 0.1.0, two JSON Schemas, a re
 
 - [Contribution guide](CONTRIBUTING.md) · [Synthetic bundle](examples/protocol/synthetic-bundle.json) · [Chinese white paper](docs/whitepaper.zh-CN.md)
 - Original content is licensed under [Apache-2.0](LICENSE). Third-party materials retain [their own licenses](NOTICE). No rights to [names or marks](TRADEMARK.md) are granted.
-- Documentation: [Process protocol](docs/process-protocol.en.md) · [中文过程协议](docs/process-protocol.zh-CN.md) · [White paper](docs/whitepaper.md) · [Independent interoperability exercise](docs/interop.md) · [Synthetic sorting case](docs/case-study.md)
+- Documentation: [Process protocol](docs/process-protocol.en.md) · [中文过程协议](docs/process-protocol.zh-CN.md) · [White paper](docs/whitepaper.md) · [Independent interoperability exercise](docs/interop.md) · [Synthetic sorting case](docs/case-study.md) · [B003 riverside-shop case / B003 沿河商铺案例](docs/b003/case-study.md)
 - Formats: [Record schema](schemas/process-record.schema.json) · [Bundle schema](schemas/process-bundle.schema.json)

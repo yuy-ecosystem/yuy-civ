@@ -1,0 +1,50 @@
+{
+  "format": "yuy-process",
+  "schemaVersion": "0.1.0",
+  "record": {
+    "id": "yuy-data-engine-b003-case-study:chamfer-default",
+    "version": 1,
+    "parent": null,
+    "compatibleWith": [],
+    "change": "真实案例的结构化复盘",
+    "createdAt": "2026-12-17T00:00:00Z",
+    "source": "yuy-data-engine-b003-case-study",
+    "author": "YUY B003 case-study editors",
+    "license": "Apache-2.0",
+    "scope": "public",
+    "domain": "数据引擎建筑构件复用",
+    "tags": ["B003", "沿河商铺", "跨建筑复用", "默认值", "人工评审"],
+    "goal": "在 DeepSeek V4.1 Flash 实作的 B003 沿河商铺中，复用既有数据引擎经验，修正一个可跨建筑复用的构件默认行为，并保留失败和复核边界。",
+    "constraints": ["以数据引擎与已有 Claude 沉淀经验为基础，可按目标扩展构件或引擎。", "不得把代码判据等同于视觉验收。", "证据、人工评审、推断和未核实事项须分开。", "参照图不是导入的美术资产。"],
+    "before": "构件建造器已有缺省倒角分支，但参数缺省表把 edge 设为 sharp，使 !p.edge 分支无法触发。",
+    "routes": [
+      {"id": "r-diagnose-default", "applicability": "当几何默认行为与预期不符，且参数缺省表可能填入显式值时", "actions": [{"tool": "检查参数缺省和几何消费者", "input": "追踪 edge 缺省值至几何建造器", "rationale": "先定位分层调用链，避免逐个改动构件掩盖引擎根因。"}, {"tool": "删除等价的 sharp 缺省参数", "input": "保留建造器既有默认倒角分支", "rationale": "一处修复让依赖该默认值的构件共享行为。"}]},
+      {"id": "r-tune-each-building", "applicability": "仅当问题属于单个构件造型，而非共用参数缺省时", "actions": [{"tool": "逐构件调参", "input": "为每栋建筑分别配置倒角", "rationale": "若诊断层级错误，会重复工作且无法修正通用默认行为。"}]},
+      {"id": "r-classify-no-change", "applicability": "参数已写入而画面或读数没有预期变化时", "actions": [{"tool": "沿登记到渲染的链路检查", "input": "检查登记无消费者、求值器未读取字段、构件没有几何消费者、数值过小、校验拦截后静默回退", "rationale": "第八轮真实复盘中五类均出现，帮助组织排障，但每项仍须在新任务验证。"}]}
+    ],
+    "criteria": [
+      {"id": "c-root", "source": "B003 case study", "description": "修复针对解释器中的共用缺省行为，不把单栋覆盖伪称为可复用改进。"},
+      {"id": "c-cross-building", "source": "B003 case study cross-building counts", "description": "保留 B001 与 B002 的复用结果及其不同复核状态。"},
+      {"id": "c-boundary", "source": "B003 case study limitations", "description": "不将单案例扩大成普遍收益、速度提升或质量追平结论。"}
+    ],
+    "predictions": [{"kind": "prediction", "routeId": "r-diagnose-default", "predictor": "case-study synthesis", "state": "若根因位于共享解释器缺省，移除等价 sharp 缺省后 B003 与其他使用默认值的建筑会有几何变化。", "at": "2026-12-17T00:00:00Z"}],
+    "observations": [
+      {"kind": "observed", "routeId": "r-diagnose-default", "criterionId": "c-root", "after": "第八轮复盘称 B003 三角数由 221404 增至 455804，B001 为 307986；复盘记录了对这两个读数的独立复核。", "outcome": "pass", "receipt": {"executor": "B003 eighth-round retrospective", "evidenceRef": "../../docs/b003/case-study.md#what-the-record-shows", "at": "2026-12-12T00:00:00Z"}},
+      {"kind": "observed", "routeId": "r-diagnose-default", "criterionId": "c-cross-building", "after": "复盘报告 B002 为 479470 三角，但独立复核明确标注该读数未复核。", "outcome": "partial", "receipt": {"executor": "B003 eighth-round retrospective", "evidenceRef": "../../docs/b003/case-study.md#what-the-record-shows", "at": "2026-12-12T00:00:00Z"}},
+      {"kind": "observed", "routeId": "r-classify-no-change", "criterionId": "c-boundary", "after": "复盘记录台面视觉未确认、榫外伸实算与交付报告不一致、光照默认等价未复核。实验没有对照组。", "outcome": "partial", "receipt": {"executor": "B003 eighth-round retrospective", "evidenceRef": "../../docs/b003/case-study.md#keep-failures-and-review-visible", "at": "2026-12-12T00:00:00Z"}}
+    ],
+    "feedback": [
+      {"kind": "correct", "routeId": "r-diagnose-default", "scope": "檐口材质归因", "note": "复核纠正归因：瓦当与滴水使用 TILE，darkMaterial 作用于卧瓦底板。", "at": "2026-12-12T00:00:00Z", "source": "case-study-review"},
+      {"kind": "failure", "routeId": "r-tune-each-building", "scope": "台面与榫的交付核验", "note": "代码修改和参数读数不足以证明视觉目标达成；保留未确认画面和复算不符。", "at": "2026-12-12T00:00:00Z", "source": "case-study-review"}
+    ],
+    "dimensions": {
+      "reliability": {"value": 0, "source": "未做多案例量化，不评分"},
+      "novelty": {"value": 0, "source": "未评估"},
+      "userAcceptance": {"value": 0, "source": "未登记为验收结论"},
+      "freshness": {"value": 0, "source": "时间戳仅记录来源日期，不评分"},
+      "risk": {"value": 0, "source": "未量化"},
+      "avoidance": {"value": 0, "source": "未量化"}
+    },
+    "dependencies": []
+  }
+}
