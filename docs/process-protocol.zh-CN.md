@@ -37,4 +37,4 @@
 
 外置元认知是工程模式。**预训练元认知、弱模型追齐强模型和递归文化演化属于理论假设，本协议及平台未验证这些结论。** 格式和参考测试通过不证明模型进化、真实效果、隐私合规或独立客户端互通。
 
-所有仓库样例均为合成数据，仅含虚构的排序任务与合成反馈。独立开发者可运行 `node examples/protocol/reference-client.js` 和 `node --test test/process-protocol.test.js` 作离线参考。
+所有仓库样例均为合成数据，包含选择、修订、反馈、授权与撤回等演练及合成反馈，不把任务限制为排序。独立开发者可运行 `node examples/protocol/reference-client.js` 和 `node --test test/process-protocol.test.js` 作离线参考。

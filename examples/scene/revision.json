@@ -1,0 +1,18 @@
+{
+  "format": "scene-revision-example",
+  "version": 1,
+  "targetId": "window-main",
+  "before": {
+    "items": [
+      { "id": "window-main", "type": "window", "x": -1, "panes": 2 },
+      { "id": "window-side", "type": "window", "x": 1, "panes": 2 }
+    ]
+  },
+  "after": {
+    "items": [
+      { "id": "window-main", "type": "window", "x": -1, "panes": 4 },
+      { "id": "window-side", "type": "window", "x": 1, "panes": 2 }
+    ]
+  },
+  "frameRefs": ["synthetic:panorama", "synthetic:close-up"]
+}

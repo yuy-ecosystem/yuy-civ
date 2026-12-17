@@ -37,4 +37,4 @@ Retrieval that supplies experience to the current model is inference-time guidan
 
 External metacognition is an engineering pattern. **Pretraining metacognition, weaker models catching stronger ones, and recursive cultural evolution are theoretical hypotheses not validated by this protocol or platform.** A passing format or reference test does not prove model evolution, real-world efficacy, privacy compliance, or independent-client interoperability.
 
-All repository examples are synthetic. They contain no real conversations or user data. Independent developers can run `node examples/protocol/reference-client.js` and `node --test test/process-protocol.test.js` offline.
+All repository examples are synthetic. They cover selection, revision, feedback, authorization, and withdrawal flows with synthetic feedback. They are not limited to ranking tasks and contain no real conversations or user data. Independent developers can run `node examples/protocol/reference-client.js` and `node --test test/process-protocol.test.js` offline.
