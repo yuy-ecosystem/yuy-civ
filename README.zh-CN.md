@@ -56,7 +56,7 @@ node examples/scene/run.js
 
 ## 项目关系
 
-[yuy（元悠）](https://github.com/YIncg03/yuy)是元悠主项目，也是综合产品与共创生态入口。[data-engine](https://github.com/YIncg03/data-engine)聚焦可编辑的创作构建资产。yuy-civ 记录、复核和交换过程经验。三个仓库各有职责，可以独立使用。
+[yuy](https://github.com/YIncg03/yuy)是元悠主项目，也是综合产品与共创生态入口。[data-engine](https://github.com/YIncg03/data-engine)聚焦可编辑的创作构建资产。yuy-civ 记录、复核和交换过程经验。三个仓库各有职责，可以独立使用。
 
 ## 参与共创与长期维护
 

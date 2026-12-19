@@ -56,7 +56,7 @@ node examples/scene/run.js
 
 ## Project relationships
 
-[yuy (YuanYou)](https://github.com/YIncg03/yuy) is YuanYou's main project and the comprehensive entry point for its product and co-creation ecosystem. [data-engine](https://github.com/YIncg03/data-engine) focuses on editable construction assets. yuy-civ describes how process experience can be recorded, reviewed, and exchanged. These repositories have separate scopes and can be used independently.
+[yuy](https://github.com/YIncg03/yuy) is YuanYou's main project and the comprehensive entry point for its product and co-creation ecosystem. [data-engine](https://github.com/YIncg03/data-engine) focuses on editable construction assets. yuy-civ describes how process experience can be recorded, reviewed, and exchanged. These repositories have separate scopes and can be used independently.
 
 ## Contribute and maintain
 
