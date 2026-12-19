@@ -57,7 +57,7 @@ node examples/scene/run.js
 
 ## 语言、预测与真实结果怎样接在一起
 
-[数据引擎](https://github.com/YIncg03/data-engine)让不同参与者能在同一作品上继续操作。Civ 让他们知道上一次为什么选了这条路。两者可以独立运行。
+在元悠的创作愿景里，创作者可以在工坊分享茶馆布局，也能把选择这套布局的依据留给社区。[数据引擎](https://github.com/YIncg03/data-engine)保存可编辑的场景配方，[yuy](https://github.com/YIncg03/yuy-harness) 提供连接模型、工具和宿主预览的早期 Harness 接口，Civ 记录备选做法、实际结果和修订理由。三个项目可独立使用。
 
 在茶馆的例子里，语言模型把“别让送餐的人挡住入口”解释成几种布局。数据引擎让这些动作指向同一版本的具体桌椅，通道净宽可以直接算。对高峰期人流这类难以直接计算的变化，元悠希望借鉴 [JEPA 式动作条件预测](https://arxiv.org/abs/2506.09985)，从当前状态和候选动作预演后续表征。是否值得换掉两张桌子，则由用户目标和约束决定。
 
@@ -74,6 +74,12 @@ node examples/scene/run.js
 B003 沿河商铺的简短复盘展示了一项有记录的诊断及其适用边界。它在实验后编写，并非当时由客户端生成的协议交换记录。详见[B003 案例复盘](docs/b003/case-study.md)和[结构化记录说明](examples/b003/README.md)。
 
 ## 贡献与许可
+
+你在什么情况下推翻过 AI 伙伴的建议？欢迎用一份脱敏的过程记录，和我们一起检验协议能否说清当时的判断依据。
+
+请写信至 [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud)，或在 QQ 搜索元悠群 `1138467596`，也可以扫码加入。
+
+<a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="元悠 QQ 群 1138467596 二维码" width="280"></a>
 
 请参阅[贡献指南](CONTRIBUTING.md)。原创内容采用 [Apache-2.0](LICENSE)。第三方材料遵循[各自许可](NOTICE)。许可不授予项目[名称与商标](TRADEMARK.md)权利。
 

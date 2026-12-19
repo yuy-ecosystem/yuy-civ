@@ -57,7 +57,7 @@ The white paper describes these distinctions and outlines experiments that compa
 
 ## Connecting language, prediction and observed outcomes
 
-[Data Engine](https://github.com/YIncg03/data-engine) lets people and models act on the same work. Civ explains why a previous route was chosen. Each repository runs independently.
+Our vision for YuanYou is that creators can share a tea room layout in the workshop and explain their choices to the community. [Data Engine](https://github.com/YIncg03/data-engine) preserves editable scene recipes. [yuy](https://github.com/YIncg03/yuy-harness) offers early Harness interfaces for connecting models, tools and host previews. Civ records alternatives, outcomes and reasons for revisions. Each project can run independently.
 
 In the tea room, the language model interprets “keep servers clear of the entrance” and proposes layouts. Data Engine identifies the tables in a specific revision, and clearances can be computed directly. For harder outcomes such as peak traffic, YUY's research direction draws on [JEPA-style action-conditioned prediction](https://arxiv.org/abs/2506.09985) to anticipate a future representation given state and action. Whether to give up two tables is a decision about the user's priorities.
 
@@ -74,6 +74,12 @@ The repository contains candidate protocol version 0.1.0, two JSON Schemas, a re
 A compact B003 shop retrospective illustrates a documented diagnosis and its limits. It was written after the experiment and is not a protocol exchange produced by the clients at the time. See the [B003 case study](docs/b003/case-study.md) and [structured retrospective](examples/b003/README.md).
 
 ## Contributing and license
+
+When did you overrule an AI companion’s suggestion? Share a redacted example so we can test together whether the protocol captures your reasons.
+
+Email [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud), search QQ for YuanYou group `1138467596`, or scan the code to join.
+
+<a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="YuanYou QQ group 1138467596 QR code" width="280"></a>
 
 See the [contribution guide](CONTRIBUTING.md). Original content is licensed under [Apache-2.0](LICENSE). Third-party materials retain [their own licenses](NOTICE). The license grants no rights to project [names or marks](TRADEMARK.md).
 
