@@ -93,7 +93,7 @@ Contact [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud), search QQ for Yua
 
 <a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="YuanYou QQ group 1138467596 QR code" width="280"></a>
 
-Original content is licensed under [Apache-2.0](LICENSE). Third-party materials retain the licenses in [NOTICE](NOTICE). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [TRADEMARK.md](TRADEMARK.md).
+Original content is licensed under [MIT](LICENSE). Third-party materials retain the licenses in [NOTICE](NOTICE). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [TRADEMARK.md](TRADEMARK.md).
 
 Explore the supporting documents below.
 
