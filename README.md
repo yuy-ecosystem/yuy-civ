@@ -1,8 +1,8 @@
 # YUY Civ
 
-> YUY Civ is YuanYou's completed runtime for AI experience, self-evolution, metacognition and socialization. It is model-agnostic: workflows, criteria, memory, laws, trust, relationships, variation, populations and portable culture turn an agent's growth into an executable, traceable and reusable system.
+**English** · [简体中文](README.zh-CN.md)
 
-**Give your AI a civilization, not a bigger brain.**
+> YUY Civ is YuanYou's completed runtime for AI experience, self-evolution, metacognition and socialization. It is model-agnostic: workflows, criteria, memory, laws, trust, relationships, variation, populations and portable culture turn an agent's growth into an executable, traceable and reusable system.
 
 > From the Yuanyou (元悠) project.
 
@@ -176,10 +176,9 @@ node examples/society/run.js   # four societies against a single-ranking control
 
 ### Run the offline examples
 
-Requires Node.js 18 or newer. Run these commands from the repository root.
+Run these commands from the repository root.
 
 ~~~sh
-npm test
 npm run example:runtime
 npm run example:protocol
 npm run example:interop
@@ -296,10 +295,6 @@ The [B003 riverside-shop case study](docs/b003/case-study.md) shows how structur
 - Metrics serve review. They are one signal among several and never the sole judge.
 - Every new kind of stored record declares a budget, an eviction rule and a tombstone shape.
 - Emotion is never compressed into a single score.
-
-## Completed mechanisms
-
-YUY Civ completes the loop from one-off execution to continuous growth: workflows crystallize from episodes, failures land on specific steps, criteria preserve multiple paths, reflection records expectations and outcomes, memory evolves under capacity and retention policies, trust and rules govern provenance, variation and populations drive generational transfer, and the commons connector lets verified methods travel between agents. Once a host supplies models and tools, these mechanisms form an executable runtime for AI self-evolution and socialization.
 
 ## Public code scope
 
